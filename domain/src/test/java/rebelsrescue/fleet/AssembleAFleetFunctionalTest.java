@@ -4,7 +4,6 @@ import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.Test;
 import rebelsrescue.fleet.api.AssembleAFleet;
 import rebelsrescue.fleet.spi.StarShipInventory;
-import rebelsrescue.fleet.spi.stubs.StarShipInventoryStub;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -26,7 +25,8 @@ class AssembleAFleetFunctionalTest {
                 new StarShip("xl", 2000));
         var numberOfPassengers = 1050;
 
-        StarShipInventory starShipsInventory = new StarShipInventoryStub(starShips);
+        StarShipInventory starShipsInventory = () -> starShips;
+
         AssembleAFleet assembleAFleet = new FleetAssembler(starShipsInventory);
 
         //When
