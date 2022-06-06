@@ -2,12 +2,10 @@ package rebelsrescue.fleet;
 
 import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.Test;
-import rebelsrescue.fleet.api.AssembleAFleet;
 
 import java.util.List;
 import java.util.function.Predicate;
 
-import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class AssembleAFleetFunctionalTest {
@@ -15,28 +13,20 @@ class AssembleAFleetFunctionalTest {
     @Test
     void should_assemble_a_fleet_for_1050_passengers() {
         //Given
-        var starships = asList(
-                new StarShip("no-passenger-ship", 0),
-                new StarShip("xs", 10),
-                new StarShip("s", 50),
-                new StarShip("m", 200),
-                new StarShip("l", 800),
-                new StarShip("xl", 2000));
-        var numberOfPassengers = 1050;
-        AssembleAFleet assembleAFleet = null;
 
+        var numberOfPassengers = 1050;
         //When
-        Fleet fleet = assembleAFleet.forPassengers(numberOfPassengers);
+        Fleet fleet = null;
 
         //Then
         System.out.println(fleet);
         assertThat(fleet.starships())
                 .has(enoughCapacityForThePassengers(numberOfPassengers))
-                .allMatch(hasPassengersCapacity());
+                .allMatch(hasCapacity());
 
     }
 
-    private Predicate<? super StarShip> hasPassengersCapacity() {
+    private Predicate<? super StarShip> hasCapacity() {
         return starShip -> starShip.capacity() > 0;
     }
 
