@@ -6,6 +6,7 @@ import rebelsrescue.fleet.spi.StarShipInventory;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Comparator.comparingInt;
 
@@ -19,16 +20,14 @@ public class FleetAssembler implements AssembleAFleet {
 
     @Override
     public Fleet forPassengers(int numberOfPassengers) {
-        List<StarShip> starShips = retrieveStarShips();
-
+        List<StarShip> starShips = getStarShipsHavingPassengersCapacity();
         List<StarShip> rescueStarShips = selectStarShips(numberOfPassengers, starShips);
-
         return new Fleet(rescueStarShips);
     }
 
     private List<StarShip> selectStarShips(int numberOfPassengers, List<StarShip> starShips) {
         List<StarShip> rescueStarShips = new ArrayList<>();
-        while (numberOfPassengers > 0 ){
+        while (numberOfPassengers > 0) {
             var starShip = starShips.remove(0);
             numberOfPassengers -= starShip.capacity();
             rescueStarShips.add(starShip);
@@ -36,11 +35,10 @@ public class FleetAssembler implements AssembleAFleet {
         return rescueStarShips;
     }
 
-    private List<StarShip> retrieveStarShips() {
-        List<StarShip> starships =
-                starshipsInventory.starShips().stream()
-                        .filter(starShip -> starShip.capacity() > 0)
-                        .sorted(comparingInt(StarShip::capacity)).toList();
-        return new ArrayList<>(starships);
+    private List<StarShip> getStarShipsHavingPassengersCapacity() {
+        return starshipsInventory.starShips().stream()
+                .filter(starShip -> starShip.capacity() > 0)
+                .sorted(comparingInt(StarShip::capacity))
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 }
