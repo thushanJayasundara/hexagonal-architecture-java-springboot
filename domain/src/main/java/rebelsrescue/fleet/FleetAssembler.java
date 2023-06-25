@@ -10,7 +10,6 @@ import java.util.stream.Collectors;
 
 import static java.util.Comparator.comparingInt;
 
-@DomainService
 public class FleetAssembler implements AssembleAFleet {
     private final StarShipInventory starshipsInventory;
 
