@@ -10,6 +10,6 @@ import rebelsrescue.fleet.Fleet;
 @Configuration
 @ComponentScan(
         basePackageClasses = {Fleet.class},
-        includeFilters = { @ComponentScan.Filter(type = FilterType.ANNOTATION, classes = {DomainService.class, Stub.class} )})
+        includeFilters = { @ComponentScan.Filter(type = FilterType.ANNOTATION, classes = {DomainService.class} )})
 public class DomainConfiguration {
 }
