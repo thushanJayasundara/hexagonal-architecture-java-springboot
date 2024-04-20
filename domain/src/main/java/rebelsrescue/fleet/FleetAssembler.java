@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 import static java.util.Comparator.comparingInt;
 
 @DomainService
-public class FleetAssembler implements AssembleAFleet {
+class FleetAssembler implements AssembleAFleet {
     private final StarShipInventory starshipsInventory;
     private final Fleets fleets;
     static final BigDecimal MINIMAL_CARGO_CAPACITY = new BigDecimal("100000");
