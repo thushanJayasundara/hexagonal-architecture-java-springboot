@@ -1,6 +1,5 @@
 package rebelsrescue.fleet.spi.stubs;
 
-import ddd.Stub;
 import rebelsrescue.fleet.StarShip;
 import rebelsrescue.fleet.spi.StarShipInventory;
 
@@ -8,7 +7,6 @@ import java.util.List;
 
 import static java.util.Arrays.asList;
 
-@Stub
 public class StarShipInventoryStub implements StarShipInventory {
     private final List<StarShip> starShips;
     private static final List<StarShip> DEFAULT_STARSHIPS = asList(

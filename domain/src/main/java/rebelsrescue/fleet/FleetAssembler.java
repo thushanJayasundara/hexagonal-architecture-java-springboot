@@ -1,6 +1,5 @@
 package rebelsrescue.fleet;
 
-import ddd.DomainService;
 import rebelsrescue.fleet.api.AssembleAFleet;
 import rebelsrescue.fleet.spi.StarShipInventory;
 
