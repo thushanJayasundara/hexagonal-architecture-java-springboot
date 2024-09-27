@@ -3,8 +3,6 @@ package rebelsrescue.fleet;
 import org.assertj.core.api.Condition;
 import org.junit.jupiter.api.Test;
 import rebelsrescue.fleet.api.AssembleAFleet;
-import rebelsrescue.fleet.spi.StarShipInventory;
-import rebelsrescue.fleet.spi.stubs.StarShipInventoryStub;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -17,14 +15,14 @@ class AssembleAFleetFunctionalTest {
     @Test
     void should_assemble_a_fleet_for_1050_passengers() {
         //Given
-        var starships = asList(
-                new StarShip("no-passenger-ship", 0),
-                new StarShip("xs", 10),
-                new StarShip("s", 50),
-                new StarShip("m", 200),
-                new StarShip("l", 800),
-                new StarShip("xl", 2000));
         var numberOfPassengers = 1050;
+        var starships = asList(
+                new StarShip("X-Wing", 0),
+                new StarShip("Millennium Falcon", 6),
+                new StarShip("Rebel transport", 90),
+                new StarShip("Mon Calamari Star Cruisers", 1200),
+                new StarShip("CR90 corvette", 600),
+                new StarShip("EF76 Nebulon-B escort frigate", 800));
 
         AssembleAFleet assembleAFleet = new FleetAssembler(() -> starships);
 
