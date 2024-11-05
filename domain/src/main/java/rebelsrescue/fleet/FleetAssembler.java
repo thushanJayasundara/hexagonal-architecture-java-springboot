@@ -1,6 +1,6 @@
 package rebelsrescue.fleet;
 
-import ddd.DomainService;
+import ddd.ApplicationService;
 import rebelsrescue.fleet.api.AssembleAFleet;
 import rebelsrescue.fleet.spi.Fleets;
 import rebelsrescue.fleet.spi.StarShipInventory;
@@ -13,7 +13,7 @@ import java.util.stream.Collectors;
 
 import static java.util.Comparator.comparingInt;
 
-@DomainService
+@ApplicationService
 public class FleetAssembler implements AssembleAFleet {
     private final StarShipInventory starshipsInventory;
     private final Fleets fleets;
